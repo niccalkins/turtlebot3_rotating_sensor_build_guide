@@ -1,0 +1,133 @@
+%% Mounting Raspberry Pi
+
+This section describes the process of installing a second Raspberry Pi and a MCC 172 Daqhat board to use for data collection and analysis of a microphone signal. The two Raspberry Pi's are utilized for separate tasks. One RPi will be used for running ROS topics and extremum seeking controllers, the other RPi will be used for interfacing with the Daqhat, collecting and analyzing microphone data. We denote these two RPi's as the ROS RPi and the Daqhat RPi respectively. These two Raspberry Pi's will be connected via a wired serial connection via their TX and RX pins, this allows acoustic data to be transmitted from the Daqhat RPi to the ROS RPi. On the first iteration of the Turtlebot rotating sensor vehicle, the ROS RPi is denoted with the name "Turtlebot 3-6", while the Daqhat RPi is denoted with the name "Turtlebot 3-7". 
+
+\begin{steps}
+    \item Remove the top level of the Turtlebot vehicle containing the lidar sensor. Be careful to unplug any wires connected to the lidar or the lidar driver before removing this plate
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/mounting-raspberri-pi/removing_lidar_plate.jpg}
+        \caption{Removing the lidar plate.}
+        \label{fig:removing-lidar-plate}
+    \end{figure}
+
+    \newpage
+    
+    \item Note down the pin locations of any wires plugged into the GPIO pins of Raspberry Pi. Unplug all wires. Likely the only cable that needs to be unplugged are a power and ground connection to the OpenCR board on the lower level. If a lidar board is placed on this level, remove it and reattach it to the plate with the lidar sensor on it.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/unplugging_cables_from_rpi.jpg}
+        \caption{Unplugging cables connected to GPIO pins.}
+        \label{fig:unplugging-gpio-pins}
+    \end{figure}
+
+    \item Unscrew a corner screw that attaches the Raspberry Pi board to supports underneath. Once the screw is removed, move the support underneath the board out of the way of the hole.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/unscrewing_rpi_board_support.jpg}
+        \caption{Unscrew this corner screw from the support underneath.}
+        \label{fig:unscrewing-rpi-support}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/moving_rpi_board_support.jpg}
+        \caption{Move the support underneath the board away from the hole.}
+        \label{fig:moving-rpi-support}
+    \end{figure}
+
+    \item Place a Daqhat support in this spot. Put a screw in from underneath the board and screw the female end of the support standoff into it.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/placing_daqhat_standoff.jpg}
+        \caption{Placing the Daqhat support standoff.}
+        \label{fig:placing-daqhat-standoff}
+    \end{figure}
+
+    \newpage
+
+    \item Put the 2 by 20 head connector piece on the GPIO pins of the Raspberry Pi. Push down hard until the piece is in place.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/placing_the_header_connector.jpg}
+        \caption{Placing the Daqhat header connector.}
+        \label{fig:placing-daqhat-header-connector}
+    \end{figure}
+
+    \item Place the Daqhat on the header connector and fasten the corner support in place. If multiple Daqhats need to be placed on this vehicle, use more supports and header connectors and complete that setup here.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/placing_daqhat_board.jpg}
+        \caption{Mounting one Daqhat board.}
+        \label{fig:placing-daqhat-board}
+    \end{figure}
+
+    \newpage
+
+    \item Use the nylon hex standoffs kit, add some standoffs to the top of the standoffs already used at this level. If only one Daqhat is stacked on the RPi, you want standoffs to add an extra 20 mm in height.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.35\linewidth]{figures/mounting-raspberri-pi/placing_standoffs_rpi_plate.jpg}
+        \caption{Placing additional standoffs on the RPI plate.}
+        \label{fig:placing-standoffs-rpi-plate}
+    \end{figure}
+
+    \item Using more nylon hex standoffs, add eight stands of 60 mm in height to the lidar sensor plate. Use eight M2.5x6mm screws to attach the standoffs to the bottom of the plate.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/placing_lidar_standoffs.jpg}
+        \caption{Place eight 60mm tall standoffs on the lidar plate.}
+        \label{fig:placing-lidar-standoffs}
+    \end{figure}
+
+    \newpage
+
+    \item Use two M3x6mm screws to attach both halves of the waffle plate together as shown.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/waffle_plate_assembly.jpg}
+        \caption{Assembled waffle plate.}
+        \label{fig:assembled-waffle-plate}
+    \end{figure}
+
+    \item With the completed assembly for the Daqhat RPi, we now add second Raspberry Pi to this plate which will become the ROS RPi. Attach this ROS RPi next to the Daqhat RPi utilizing additional supports.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/mounting_second_raspberry_pi.jpg}
+        \caption{Mounting the second, ROS RPi next to the first Daqhat RPi utilizing supports.}
+        \label{fig:mounting-second-rpi}
+    \end{figure}
+
+    \newpage
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/raspberry_pis_mounted_side_by_side.jpg}
+        \caption{ROS RPi and Daqhat RPi mounted side by side.}
+        \label{fig:mounting-rpis-side-by-side}
+    \end{figure}
+
+    \item Please consult the wiring diagram section. While we still have easy access to the GPIO pins, plug in the four male to female jumper wires needed for the servo motor into the correct ROS RPi GPIO pins. Do not connect any of the jumper wires to the Parallax servo motor yet, leave them loose for now. Additionally, wire the TX and RX pins of the two Raspberry Pi's together as shown in the wiring diagram. Finally, reconnect the power and ground cable from the OpenCR board to the ROS RPi.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/raspberry_pi_wire_connections.jpg}
+        \caption{Wire connections for the Raspberry Pi's.}
+        \label{fig:rpi-wire-connectionssection}
+    \end{figure}
+
+    \newpage
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/raspberry_pi_plate_with_completed_wiring.jpg}
+        \caption{Raspberry Pi plate with completed wiring.}
+        \label{fig:rpi-plate-with-completed-wiring}
+    \end{figure}
+
+    \item Reattach the lidar plate to the top of the vehicle and screw it in. Then attach the basic waffle plate atop these stands.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-raspberri-pi/reattaching_lidar_plate.jpg}
+        \caption{Reattaching the lidar plate to the top of the vehicle.}
+        \label{fig:reattach-lidar-plate}
+    \end{figure}
+\end{steps}

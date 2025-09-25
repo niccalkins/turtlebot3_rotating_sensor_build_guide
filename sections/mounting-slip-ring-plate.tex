@@ -1,0 +1,186 @@
+%% Mounting Slip Ring Plate
+
+This section describes mounting the slip ring waffle plate to the Turtlebot vehicle. The rotating sensor frame extender piece can be used to change the distance from the rotating sensor to the center of the vehicle. This section also describes all necessary cable connections to connect both the Parallax servo motor and the microphone sensor appropriately.
+
+\begin{steps}
+    \item Use M3*10mm screws to mount the slip ring waffleplate atop the Turtlebot vehicle.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/slip_ring_rotor_wires.jpg}
+        \caption{The two bridge boards and the microphone cable will have to be fed through the rotating sensor frame extender piece every time a different configuration is used.}
+        \label{fig:wires-that-need-to-be-fed-through-the-rotating-sensor-frame}
+    \end{figure}
+    
+    \item Use M2*10mm screws to mount the rotating sensor frame extender piece to the top of the outer shaft. Note that the microphone cable and the two wire bridge boards must be fed through the holes in the extender piece.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.45\linewidth,angle=-90]{figures/mounting-slip-ring-plate/mounting_rotating_sensor_frame_to_outer_shaft.jpg}
+        \caption{Mounting the rotating sensor frame extender piece to the outer shaft.}
+        \label{fig:mounting-rotating-sensor-frame-extender-to-outer-shaft}
+    \end{figure}
+
+    \newpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.45\linewidth,angle=-90]{figures/mounting-slip-ring-plate/feeding_bridge_board_through_rotating_frame_holes.jpg}
+        \caption{Carefully feed the bridge boards through the rotating sensor frame extender holes.}
+        \label{fig:feeding-bridge-board-through-rotating-frame}
+    \end{figure}
+
+    \item Use velcro to mount the motion capture markers and bases to the top of the slip ring waffle plate.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/attaching_motion_capture_balls_to_frame.jpg}
+        \caption{Attaching motion capture markers to the slip ring waffle plate.}
+        \label{fig:attaching-motion-capture-markers}
+    \end{figure}
+
+    \newpage
+
+    \item Use more M2*10mm screws to attach the microphone mount to one end of the rotating sensor frame extender piece. Then clamp the microphone in place with the microphone clamp piece. For additional sensors like the photoresistor circuit pictured here, they can be mounted with a velcro strip on the microphone mount piece.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/side_view_of_sensors_mounted_to_frame.jpg}
+        \caption{Side view of sensors attached to microphone mount piece.}
+        \label{fig:side-view-of-sensors-mounted-to-frame}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/rotating_sensor_frame_with_mounted_sensors.jpg}
+        \caption{Rotating sensor frame with mounted sensors.}
+        \label{fig:rotating-sensor-frame-with-mounted-sensors}
+    \end{figure}
+
+    \newpage
+    
+    \item Note that some configurations may need some form of counterbalancing for the rotating sensor frame to stay level.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/rotating_sensor_frame_may_need_counterbalancing.jpg}
+        \caption{The rotating sensor frame may need counterbalancing to remain level.}
+        \label{fig:rotating-sensor-frame-counterbalancing}
+    \end{figure}
+
+    \item Connect the microphone sensor to the appropriate cable from the rotor end of the slip ring. This connects the SMB Male end of the microphone to the SMA Male end of the slip ring.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/attaching_cable_to_microphone.jpg}
+        \caption{Attaching cable to microphone.}
+        \label{fig:attaching-cable-to-microphone}
+    \end{figure}
+
+    \newpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/attaching_cables_through_sma_smb_adapter.jpg}
+        \caption{Due to errors with cable connections, on the first ever made Turtlebot rotating sensor vehicle, an SMA Male to SMB Female adapter was used to connect the microphone cable to the slip ring rotor end that came with an SMB Male connector.}
+        \label{fig:attaching-microphone-cable-through-sma-smb-adapter}
+    \end{figure}
+
+    \item Connect the slip ring coax cable to the Daqhat atop the Raspberry Pi. This connects the SMA Male end of the slip ring to the 10-32 Female connector on the Daqhat.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/attaching_cables_through_L_connector.jpg}
+        \caption{Due to errors with cable connections, on the first ever made Turtlebot rotating sensor vehicle, an SMA Male to SMB Female adapter was used to convert the slip ring stator coax cable with an SMB Male connector to SMA Male. Then, another adapter converted the SMA Male to an RPSMA Male connector with a 90 degree adapter. This then connects to a RPSMA Female to BNC Male cable which runs to the Daqhat.}
+        \label{fig:attaching-cables-through-L-connector}
+    \end{figure}
+
+    \newpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/connecting_bnc_cable_to_daqhat.jpg}
+        \caption{The BNC Male end of the cable connects to a BNC Female to 10-32 Male adapter, which then connects to the Daqhat to complete the microphone cable assembly.}
+        \label{fig:connecting-bnc-cable-to-daqhat}
+    \end{figure}
+
+    \item It is convenient to use some sensors and the wire bridge boards with an Arduino board. One can be attached to the waffle plate below the slip ring waffle plate using velcro strips. A similar process can be used to attach the stator side wire bridge boards to the waffle plate.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/using_velcro_on_waffle_plate_for_arduino.jpg}
+        \caption{Using velcro strips on the waffle plate for the Arduino.}
+        \label{fig:using-velcro-on-waffleplate-for-arduino}
+    \end{figure}
+
+    \newpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/using_velcro_to_mount_arduino_board.jpg}
+        \caption{Using velcro strips on the back side of the Arduino board.}
+        \label{fig:using-velcro-on-backside-of-arduino}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/mounting_arduino_board.jpg}
+        \caption{Mounting the Arduino board.}
+        \label{fig:mounting-the-arduino}
+    \end{figure}
+
+    \newpage
+
+    \item One can use the USB C to USB C to connect the two Raspberry Pi's at the bottom of the vehicle. This allows the ROS RPi to power the Daqhat RPi.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/attaching_usb_cable_to_ros_pi.jpg}
+        \caption{Attaching the USB C cable to the ROS RPi.}
+        \label{fig:attaching-usb-c-cable-to-ros-rpi}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/hooking_usb_cable_to_stand.jpg}
+        \caption{Hooking the USB C cable around a stand for cable management.}
+        \label{fig:hooking-usb-c-cable-to-stand}
+    \end{figure}
+
+    \newpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/attaching_usb_cable_to_daqhat_pi.jpg}
+        \caption{Attaching the USB C cable to the Daqhat RPi.}
+        \label{fig:attaching-usb-c-cable-to-daqhat-rpi}
+    \end{figure}
+
+    \item Use a USB A to USB B cable to connect the ROS RPi to the Arduino board.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/connecting_usb_to_arduino.jpg}
+        \caption{Connecting the Arduino board to the ROS RPi.}
+        \label{fig:connecting-arduino-to-ros-rpi}
+    \end{figure}
+
+    \newpage
+
+    \item Ensure there is a USB cable connecting the ROS RPi to the OpenCR board underneath.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/connecting_usb_cable_from_opencr_board.jpg}
+        \caption{The USB connection between the ROS RPi and the OpenCR board.}
+        \label{fig:connecting-ros-rpi-to-opencr-board}
+    \end{figure}
+
+    \item Consult the wiring diagram to connect the Parallax servo motor wires to the loose wires coming from the ROS RPi appropriately. Use electrical tape to secure the connection.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/connecting_and_taping_servo_motor_wires.jpg}
+        \caption{Connecting and taping the wires used to allow the ROS RPi to interact with the Parallax servo motor.}
+        \label{fig:connecting-and-taping-servo-motor-wires}
+    \end{figure}
+
+    \newpage
+
+    \item Once all wiring is complete one may need to weigh their Turtlebot vehicle for inertial modeling in simulation. The weight of the first ever made Turtlebot rotating sensor vehicle is shown here.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/mounting-slip-ring-plate/weighing_the_turtlebot_vehicle.jpg}
+        \caption{The weight of the first Turtlebot rotating sensor vehicle.}
+        \label{fig:weighing-turtlebot-vehicle}
+    \end{figure}
+\end{steps}

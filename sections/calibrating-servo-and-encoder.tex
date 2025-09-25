@@ -1,0 +1,50 @@
+%% Calibrating Servo and Encoder
+
+This section describes the process to calibrate the encoder and the servo motor speed before using the vehicle in extremum seeking experiments. Note that this section calls out to code in the Turtlebot vehicle nodes package described in section \ref{sec:required-packages}. This package must be downloaded and built in a ROS 2 workspace on the ROS RPi on the vehicle.
+\newline
+\newline
+\noindent
+The calibrate encoder zero angle script found at the following location:
+    \begin{verbatim}
+~/ros2_ws/src/turtlebot3_vehicle_nodes/turtlebot3_vehicle_nodes/calibrate_encoder_zero_angle.py
+    \end{verbatim}
+The calibrate servo speed script found at the following location:
+    \begin{verbatim}
+~/ros2_ws/src/turtlebot3_vehicle_nodes/turtlebot3_vehicle_nodes/calibrate_servo_speed.py
+    \end{verbatim}
+    Any adjustments that result from this experiment need to be made to the Parallax servo communication script found at the following location:
+    \begin{verbatim}
+~/ros2_ws/src/turtlebot3_vehicle_nodes/turtlebot3_vehicle_nodes/parallax_360_servo_communication.py
+    \end{verbatim}
+
+\begin{steps}
+    \newpage
+    
+    \item Utilize the calibrate encoder zero angle script to calibrate the zero degree angle and adjust for different gear ratios.
+    
+    The calibrate encoder script is used to calibrate the zero angle of the encoder on the Parallax 360 Feedback Servo motor. By default, this encoder reads the angular position data of the servo motor, however we would like to adjust this so that the encoder reading yields the angular position of the rotating sensor frame. To do so, one must first calibrate the encoder so that it's zero degree angle corresponds to the rotating sensor frame pointing directly ahead of the Turtlebot vehicle. This script continuously prints the encoder reading to the terminal, allowing a user to move the rotating sensor frame by hand until it points directly ahead. At this position, whatever reading the encoder is measuring is considered the zero offset angle, which must then be adjusted in the parallax 360 servo communication script under the read pwm object for use in all experiments.
+
+    If further adjustments need to be made to the encoder reading after this to account for gear ratios, please code all additional changes in the same read pwm object. Note please perform this calibration test before trying to calibrate the servo motor speed. Note please initialize the pigpio daemon with: 'sudo pigpiod' and the password: 'turtlebot' before running this script.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/calibrating-servo-and-encoder/gear_ratio_is_one_to_one.jpg}
+        \caption{The zero degree angle for the rotating sensor frame must point directly ahead of the Turtlebot vehicle.}
+        \label{fig:encoder-zero-degree-angle}
+    \end{figure}
+
+    \newpage
+    
+    \item Utilize the calibrate servo speed script to calibrate the servo motor PWM vs RPM speed.
+    
+    This script is used to calibrate the Parallax 360 Feedback Servo motor speed. This script will be used to create a model of command PWM vs motor RPM. Please note that the frame should be allowed to spin freely in a continuous 360 degree loop. If there are any cables or other connections that will impede this, please have them removed until this calibration test is complete.
+
+    Note please perform this calibration test after calibrating the servo motor encoder zero angle. Note please initialize the pigpio daemon with: 'sudo pigpiod' and the password: 'turtlebot' before running this script.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/calibrating-servo-and-encoder/gear_ratio_is_one_to_one.jpg}
+        \caption{The gear ratio on the Turtlebot rotating sensor vehicle is one to one. As the servo makes one ccw turn, the rotating sensor frame makes one clockwise turn.}
+        \label{fig:servo-gear-ratio-one-to-one}
+    \end{figure}
+\end{steps}

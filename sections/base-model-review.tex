@@ -1,0 +1,72 @@
+%% Base Model Review
+
+It is important to be familiar with several components on the base model before beginning construction. The Raspberry Pi board pictured in fig. \ref{subfig:turtlebot_3_raspberry_pi} is currently responsible for all onboard computing and ROS actions for the vehicle. This Raspberry Pi board will continue to be used for all computing and ROS actions, and in the future will be responsible for some power distribution to other components. The Open CR board in fig. \ref{subfig:turtlebot_3_open_cr_board} is responsible for distributing power from the battery to the Turtlebot's driving motors seen in fig. \ref{subfig:turtlebot_3_driving_servo_motors}. Note that these motors are named Dynamixel XL 430 Servo Motors, they can be found at \href{https://www.robotis.us/dynamixel-xl430-w250-t/?srsltid=AfmBOooJUeoC3vo5E5F2LDj5ZU3Huqp0rP2SyiV37dUqdrIqG426f9Eq}{this link} for reference. Finally, the Turtlebot comes with a lidar sensor and a driver board pictured in fig. \ref{fig:turtlebot_3_lidar_components}.
+
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/base-model-parts-review/turtlebot_raspberry_pi.jpg}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:turtlebot_3_raspberry_pi}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/base-model-parts-review/turtlebot_open_cr_board.jpg}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:turtlebot_3_open_cr_board}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{Base Turtlebot (a) Raspberry Pi board, and (b) Open CR board.}
+        \label{fig:turtlebot_3_boards}
+\end{figure}
+
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/base-model-parts-review/turtlebot_lidar_sensor.jpg}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:turtlebot_3_lidar}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/base-model-parts-review/turtlebot_lidar_driver.jpg}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:turtlebot_3_lidar_driver}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{Base Turtlebot (a) lidar sensor, and (b) lidar driver board.}
+        \label{fig:turtlebot_3_lidar_components}
+\end{figure}
+
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/base-model-parts-review/turtlebot_battery_compartment.jpg}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:turtlebot_3_battery_compartment}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/base-model-parts-review/turtlebot_driving_servo_motors.jpg}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:turtlebot_3_driving_servo_motors}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{Base Turtlebot (a) battery compartment, and (b) driving servo motors.}
+        \label{fig:turtlebot_3_components}
+\end{figure}

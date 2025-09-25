@@ -1,0 +1,283 @@
+%% Custom Parts
+
+\subsection{Custom 3D Printable Parts}
+
+Before construction of the vehicle, there are several custom made 3D printable parts that need to be created. All stl part files are included in the Turtlebot rotating sensor package from on the DSIM Lab gitlab section \ref{sec:dsim-packages} under the part files directory. One can use the premade 3mf printable files with all necessary settings set up. For reference, all printable custom parts are made with Bambu PETG material, with a 30\% infill density, with supports enabled. Please note that all the printable files take about four hours to print. Pictures and descriptions of these custom parts are provided below.
+
+% Inner and outer shaft
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/inner_shaft.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:innder-shaft-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/outer_shaft.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:outer-shaft-stl}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{The rotating sensor frame uses (a) an inner shaft piece, \\and (b) an outer shaft piece around the rotor side of the slip ring.}
+        \label{fig:rotating-frame-shaft-pieces}
+\end{figure}
+
+% Microphone mounting pieces
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/microphone_mount.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:microphone-mount-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/microphone_clamp.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:microphone-clamp-stl}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{To mount the microphone we use (a) a mounting piece, and (b) a clamp.}
+        \label{fig:microphone-mounting-pieces}
+\end{figure}
+
+% Rotating sensor frame and servo gear
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/rotating_frame_extender.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:rotating-frame-extender-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/servo_gear.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:servo-gear-stl}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{The following parts are (a) a rotating sensor frame extender piece, \\and (b) a gear to mount to the servo motor.}
+        \label{fig:rotating-sensor-frame-and-servo-gear}
+\end{figure}
+
+% Waffle Plates
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/slip_ring_waffle_plate.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:slip-ring-plate-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/waffleplate_half.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:waffle-plate-half-stl}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{The following waffle plates are (a) for mounting the slip ring assembly, \\and (b) a generic waffle plate half to add extra space.}
+        \label{fig:waffle-plate-pieces}
+\end{figure}
+
+% Basic waffle plates
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/custom_parts/basic_waffle_plates_printerfile.PNG}
+    \caption{The printer file for the two basic waffle plate pieces.}
+    \label{fig:waffle-plate-printerfile}
+\end{figure}
+
+% Slip ring waffle plate
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/custom_parts/slipring_waffleplate_printerfile.PNG}
+    \caption{The printer file for the slip ring waffle plate piece.}
+    \label{fig:slip-ring-waffle-plate-printerfile}
+\end{figure}
+
+% Rotating sensor frame mount pieces
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/custom_parts/rotating_sensor_mounting_parts_printerfile.PNG}
+    \caption{The printer file for the rotating sensor frame pieces.}
+    \label{fig:rotating-sensor-frame-pieces}
+\end{figure}
+
+\newpage
+
+\subsection{Custom Parts for Simulation Model}
+
+The following parts do not need to be printed, rather they are included in the Turtlebot rotating sensor package in section \ref{sec:dsim-packages} to be included in the simulation model of the Turtlebot rotating sensor. Pictures and descriptions of these custom parts are provided below.
+
+% Slip ring and servo mockup
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/ato_slipring_mockup.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:ato-slip-ring-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/parallax_servo_mockup.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:parallax-servo-stl}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{The following are mockups for (a) the ATO slip ring, \\and (b) the Parallax 360 feedback servo motor.}
+        \label{fig:slip-ring-and-servo-mockups}
+\end{figure}
+
+% Servo assembly mockup
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/servo_plate_mockup.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:servo-plate-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/servo_assembly.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:servo-assembly-stl}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{The following are mockups for (a) the Parallax servo plate with mock screws, \\and (b) the assembly to be made with the servo motor.}
+        \label{fig:servo-assembly-mockup}
+\end{figure}
+
+% Microphone and stand mockup
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/microphone_mockup.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:microphone-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=1.2\linewidth]{figures/custom_parts/65mm_stand_mockup.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:stand-stl}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{The following are mockups for (a) the microphone sensor, and (b) 65mm stands.}
+        \label{fig:microphone-and-stands-mockup}
+\end{figure}
+
+% Ball bearing and chassis mockup
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/ball_bearing_mockup.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:ball-bearing-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/turtlebot_chassis_part.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:chassis-stl}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{The following are mockups for (a) the ball bearing, and (b) Turtlebot chassis.}
+        \label{fig:bearing-and-chassis-mockup}
+\end{figure}
+
+% Rotating and stationary frame assemblies
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/rotating_sensor_frame_rotating_parts.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:rotating-assembly-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/rotating_sensor_frame_stationary_parts.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:stationary-assembly-stl}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{The following are mockups for (a) the rotating parts of the assembly, \\and (b) the stationary parts of the assembly.}
+        \label{fig:rotating-and-stationary-assemblies-mockup}
+\end{figure}
+
+% Rotating sensor frame assembly
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/custom_parts/rotating_sensor_frame_assembly.png}
+    \caption{The previous assemblies are combined to get the complete rotating sensor frame assembly here.}
+    \label{fig:rotating-sensor-frame-assembly-stl}
+\end{figure}
+
+% Turtlebot visual simulation model
+\begin{figure}[H]
+     \centering
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/turtlebot_rotating_sensor_frame_visual_model.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:turtlebot-visual-model-stl}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+        \includegraphics[width=0.8\linewidth]{figures/custom_parts/turtlebot_rotating_sensor_rviz_model.png}
+        \captionsetup{justification=centering}
+        \caption{}
+        \label{subfig:turtlebot-simulation-rviz-model}
+     \end{subfigure}
+     \hfill
+     \captionsetup{justification=centering}
+     \caption{The following are (a) the visual model of the Turtlebot chassis, \\and (b) the simulation model of the complete vehicle in the Turtlebot rotating sensor package.}
+        \label{fig:turtlebot-visual-simulation-models}
+\end{figure}

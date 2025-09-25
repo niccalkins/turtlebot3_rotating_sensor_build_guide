@@ -1,0 +1,149 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{titling}
+\usepackage{titlesec}
+\usepackage[T1]{fontenc}
+\usepackage{multicol}
+\usepackage[linesnumbered, lined]{algorithm2e}
+	\RestyleAlgo{ruled}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{circuitikz}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{nomencl}
+	\makenomenclature
+\usepackage{etoolbox}
+\usepackage{etoc}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{graphicx} %package to manage images
+\usepackage{booktabs} % For better-looking tables
+\usepackage{array} % For better table alignment
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usetikzlibrary{calc, arrows, shapes}
+\usetikzlibrary{decorations.pathreplacing,calligraphy, positioning,backgrounds,fit,arrows.meta}
+\newlist{steps}{enumerate}{1}
+\setlist[steps, 1]{label = Step \arabic*:}
+
+\graphicspath{ {./tutorial/} }
+
+\usetikzlibrary{decorations.pathreplacing,calligraphy, positioning,backgrounds,fit}
+
+
+\DeclareGraphicsExtensions{.pdf, .eps, .png, .jpg}
+
+% Set up document section headings
+\titleformat{\section}[hang]
+	{\bfseries\Large} % Format
+	{\Roman{section}.} % Label
+	{4pt} % sep
+	{} % Before Code
+	[] % After Code
+
+\titleformat{name=\section,numberless}[hang]
+	{\bfseries\Large} % Format
+	{} % Label
+	{0pt} % sep
+	{} % Before Code
+	[] % After Code
+\titlespacing*{\chapter}
+	{0pt} % Left
+	{5pt} % Before
+	{5pt} % After
+	[0pt] % Right
+
+
+\renewcommand{\nompreamble}{\begin{multicols}{2}}
+\renewcommand{\nompostamble}{\end{multicols}}
+
+
+% Useful functions
+\newcommand{\comment}[1]{}
+\newcommand{\algref}[1]{Algorithm \ref{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+% Make a title page 
+\begin{titlepage}
+    {\centering \huge\bfseries Turtlebot3 Rotating Sensor Build Guide\\[0.5cm]} % Title
+    {\centering \large Author: Nicholas Calkins\\[0.5cm]}% Author
+    {\centering \large Instructor: Dr. Zahra Nili Ahmadabadi\\[0.5cm]}
+\end{titlepage}
+    
+% Make a table of contents
+\tableofcontents
+\clearpage
+
+% Create the abstract of the document
+\begin{abstract}
+    \input{sections/abstract}
+\end{abstract}
+
+\newpage
+
+\section{Required Packages}\label{sec:required-packages}
+\input{sections/required-packages}
+
+\section{Base Model Review}\label{sec:base-model-review}
+\input{sections/base-model-review}
+
+\newpage
+
+\section{Custom Parts}\label{sec:custom-parts}
+\input{sections/custom-parts}
+
+\section{Tools and Parts List}\label{sec:tools-and-parts}
+\input{sections/tools-and-parts-list}
+
+\newpage
+\section{Vehicle Construction}\label{sec:vehicle-construction}
+
+\subsection{Mounting Raspberry Pi}\label{sec:mounting-raspberry-pi}
+\input{sections/mounting-raspberry-pi}
+
+\newpage
+
+\subsection{Assembling Slip Ring Plate}\label{sec:assembling-slip-ring-plate}
+\input{sections/assembling-slip-ring-plate}
+
+\newpage
+
+\subsection{Slip Ring Signal Wire Soldering}\label{sec:slip-ring-signal-wire-soldering}
+\input{sections/slip-ring-signal-wire-soldering}
+
+\newpage
+
+\subsection{Mounting Slip Ring Plate}\label{sec:mounting-slip-ring-plate}
+\input{sections/mounting-slip-ring-plate}
+
+\newpage
+
+\section{Wiring Diagram}\label{sec:wiring-diagram}
+\input{sections/wiring-diagram}
+
+\newpage
+
+\section{Calibrating Servo and Encoder}\label{sec:calibrating-servo-and-encoder}
+\input{sections/calibrating-servo-and-encoder}
+
+\newpage
+
+\section{Order Lists}\label{sec:order-lists}
+\input{sections/order-lists}
+
+\end{document}

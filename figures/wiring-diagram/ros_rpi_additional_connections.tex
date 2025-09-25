@@ -1,0 +1,53 @@
+%% ROS RPi Additional Components Wiring Diagram
+
+\begin{tikzpicture}[auto, node distance=2cm,>=Latex]
+
+% ROS Raspberry Pi
+\node[draw, minimum width=4cm, minimum height=5.5cm](ros-rpi) at (0,0){ROS RPi};
+
+% Parallax Servo Motor
+\node[draw, minimum width=4cm, minimum height=2cm, right=2cm of ros-rpi.45](parallax){Parallax Servo Motor};
+
+% Connection #17
+\draw (ros-rpi.45) -- (parallax.west) node[midway,above]{\textcircled{\scriptsize 17}};
+
+% Lidar Driver
+\node[draw, minimum width=2cm, minimum height=1.2cm, right=2cm of ros-rpi.315](lidar-driver){Lidar Driver};
+
+% Connection #18
+\draw (ros-rpi.315) -- (lidar-driver.west) node[midway,above]{\textcircled{\scriptsize 18}};
+
+% Lidar Sensor
+\node[draw, minimum width=2cm, minimum height=1.2cm, right=2cm of lidar-driver](lidar-sensor){Lidar Sensor};
+
+% Connection #19
+\draw (lidar-driver.east) -- (lidar-sensor.west) node[midway,above]{\textcircled{\scriptsize 19}};
+
+% Open CR Board
+\node[draw, minimum width=4cm, minimum height=2cm, below=2cm of ros-rpi](open-cr){OpenCR Board};
+
+% Connection #20
+\draw (ros-rpi.290) -- (open-cr.45) node[midway,right]{\textcircled{\scriptsize 20}};
+
+% Connection #21
+\draw (ros-rpi.250) -- (open-cr.135) node[midway,right]{\textcircled{\scriptsize 21}};
+
+% Battery
+\node[draw, minimum width=2cm, minimum height=1.2cm, below=2cm of open-cr](battery){Lipo Battery};
+
+% Connection #22
+\draw (open-cr.south) -- (battery.north) node[midway,right]{\textcircled{\scriptsize 22}};
+
+% Right Dynamixel
+\node[draw, minimum width=5.25cm, minimum height=1.2cm, right=2cm of open-cr.20](right-dynamixel){Right Dynamixel Driving Servo};
+
+% Connection #23
+\draw (open-cr.20) -- (right-dynamixel) node[midway,above]{\textcircled{\scriptsize 23}};
+
+% Right Dynamixel
+\node[draw, minimum width=5.25cm, minimum height=1.2cm, right=2cm of open-cr.340](left-dynamixel){Left Dynamixel Driving Servo};
+
+% Connection #24
+\draw (open-cr.340) -- (left-dynamixel) node[midway,above]{\textcircled{\scriptsize 24}};
+
+\end{tikzpicture}

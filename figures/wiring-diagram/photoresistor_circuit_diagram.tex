@@ -1,0 +1,20 @@
+\begin{circuitikz}
+
+% Voltage Source
+\draw (0,0) to[american voltage source, invert, l=$5V$] (0,4);
+
+% Photoresistor
+\draw (0,4) to[photoresistor, l=R$_{p}$] (4,4);
+
+% 330 Ohm Resistor Track
+\draw (4,4) -- (4,3.5)
+(4,3.5) to[R, a = 330$\Omega$] (4,0.5)
+(4,0.5) -- (4,0)
+(4,0) -- (0,0);
+
+% Voltage Signal Track
+\draw (4,3.5) -- (6,3.5)
+(6,3.5) to[rmeter, t=V$_{s}$] (6,0.5)
+(6,0.5) -- (4,0.5);
+
+\end{circuitikz}

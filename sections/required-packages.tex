@@ -1,0 +1,62 @@
+%% Required Packages
+
+\subsection{Python Libraries}
+The following Python libraries need to be installed on the Turtlebot3 Raspberry Pi used for ROS actions.
+\begin{itemize}
+    \item The numpy library, install via: "pip install numpy"
+    \item The matplotlib library, install via: "pip install matplotlib"
+    \item The PySerial library for enabling serial communication between different boards on the vehicle, this can be installed using the \href{https://pyserial.readthedocs.io/en/latest/pyserial.html#installation}{installation guide.}
+    \item The socket library for communicating with the DSIM lab vicon system, more information is found at the \href{https://docs.python.org/3/library/socket.html}{guide here.}
+    \item The pigpio library for powering the servo motor and communicating with it's built in encoder via raspberry pi GPIO pins, this can be installed with the \href{https://abyz.me.uk/rpi/pigpio/download.html}{installation guide.}
+\end{itemize}
+
+The following item must be installed on the Raspberry Pi used for microphone data collection and analysis.
+\begin{itemize}
+    \item The daqhats library for using the MCC172 data acquisition board with a microphone, this can be installed using the \href{https://mccdaq.github.io/daqhats/install.html}{install guide here.}
+\end{itemize}
+
+\subsection{DSIM Lab Gitlab Packages}\label{sec:dsim-packages}
+Note the following packages all originate from the DSIM lab gitlab. These packages should all be downloaded and built on the Raspberry Pi used for ROS actions. Note that the user should downloading these package into a ROS workspace named "ros2\_ws" under their home directory denoted by the tilde character.
+
+\begin{itemize}
+    \item The ROS ESC package is used for implementing custom extremum seeking controller designs using ROS.
+
+    \item The ROS ESC Interfaces package contains custom messages and services used for communication by nodes contained in the ROS ESC package.
+
+    \item The Turtlebot3 Vehicle Nodes package contains additional nodes the facilitate communication with onboard sensors and motors. This package also provides several launch files to enable a user to utilize the ROS ESC package to conduct real life experiments.
+\end{itemize}
+
+The following package needs to be installed on the Raspberry Pi used for ROS actions, however it does not need to be saved in a ros workspace.
+
+\begin{itemize}
+    \item The Extremum Seeking package on the DSIM lab gitlab is used by the ROS ESC package. ROS ESC needs to import basic filter and parameter ODE objects built in the extremum seeking package for use in creating custom filter designs. Note that this package should not be included in the user's ROS workspace directory, rather it can be stored directly under the home directory.
+\end{itemize}
+
+The following package does not need to be installed anywhere on the Turtlebot vehicle. However, this package should be installed on a separate machine so that the user can access the custom 3D printable parts needed to construct this vehicle.
+\begin{itemize}
+    \item The Turtlebot3 Rotating Sensor Gazebo package contains the URDF file that describes a Turtlebot3 Burger model with a mounted rotating sensor frame. This package also provides several launch files to enable a user to utilize this URDF model in simulation. Within this package, there are the custom part files needed to construct the rotating sensor attachment for the Turtlebot vehicle.
+\end{itemize}
+
+\subsection{Building the ROS Workspace}
+Once installation of these packages is complete, the user should build the ROS workspace on the Turtlebot vehicle with the following commands.
+\begin{itemize}[label={}]
+\item \begin{verbatim}
+user@machine:~$ cd ~/ros2_ws
+\end{verbatim}
+\item \begin{verbatim}
+user@machine:~$ colcon build
+\end{verbatim} 
+\end{itemize}
+They can also build select packages using the following commands.
+\begin{itemize}[label={}]
+\item \begin{verbatim}
+user@machine:~$ cd ~/ros2_ws
+\end{verbatim}
+\item \begin{verbatim}
+user@machine:~$ colcon build --packages-select ros_esc ros_esc_interfaces
+\end{verbatim}
+% Adding to new line since command is too long
+\begin{verbatim}
+                turtlebot3_vehicle_nodes
+\end{verbatim}
+\end{itemize}

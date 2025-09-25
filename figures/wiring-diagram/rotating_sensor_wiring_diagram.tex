@@ -1,0 +1,92 @@
+%% Rotating Sensor Wiring Diagram
+
+\begin{tikzpicture}[auto, node distance=2cm,>=Latex]
+
+% Daqhat Raspberry Pi
+\node[draw, minimum width=4cm, minimum height=5.5cm](daqhat-rpi) at (0,0){Daqhat RPi};
+
+% ROS Raspberry Pi
+\node[draw, minimum width=4cm, minimum height=5.5cm, right=2cm of daqhat-rpi](ros-rpi){ROS RPi};
+
+% Connection #1
+\draw (daqhat-rpi.30) -- (ros-rpi.150) node[midway,above]{\textcircled{\scriptsize 1}};
+
+% Connection #1
+\draw (daqhat-rpi.330) -- (ros-rpi.210) node[midway,above]{\textcircled{\scriptsize 2}};
+
+% MCC 172 Daqhat
+\node[draw, minimum width=4cm, minimum height=2cm, left=2cm of daqhat-rpi](mcc-daqhat){MCC 172 Daqhat};
+
+% Connection #3
+\draw (daqhat-rpi.160) -- (mcc-daqhat.20) node[midway,above]{\textcircled{\scriptsize 3}};
+
+% Connection #4
+\draw (daqhat-rpi.west) -- (mcc-daqhat.east) node[midway,above]{\textcircled{\scriptsize 4}};
+
+% Connection #5
+\draw (daqhat-rpi.200) -- (mcc-daqhat.340) node[midway,above]{\textcircled{\scriptsize 5}};
+
+% Adapter #1
+\node[draw, minimum width=2cm, minimum height=1.2cm, below=1cm of mcc-daqhat](adapter-1){Adapter \#1};
+latex text sizes
+% Connection #6
+\draw (mcc-daqhat.south) -- (adapter-1.north) node[midway,right]{\textcircled{\scriptsize 6}};
+
+% Adapter #2
+\node[draw, minimum width=2cm, minimum height=1.2cm, below=1cm of adapter-1](adapter-2){Adapter \#2};
+
+% Connection #7
+\draw (adapter-1.south) -- (adapter-2.north) node[midway,right]{\textcircled{\scriptsize 7}};
+
+% Adapter #3 Stator Side
+\node[draw, minimum width=2cm, minimum height=1.2cm, below=1cm of adapter-2](adapter-3-stator){Adapter \#3};
+
+% Connection #8
+\draw (adapter-2.south) -- (adapter-3-stator.north) node[midway,right]{\textcircled{\scriptsize 8}};
+
+% Slip Ring
+\node[draw, minimum width=4cm, minimum height=2cm, below=3.25cm of daqhat-rpi](slipring){ATO Slip Ring};
+
+% Connection #9
+\draw (adapter-3-stator.east) -- (slipring.west) node[midway,above]{\textcircled{\scriptsize 9}};
+
+% Adapter #3 Rotor Side
+\node[draw, minimum width=2cm, minimum height=1.2cm, below left=1cm and 0cm of slipring](adapter-3-rotor){Adapter \#3};
+
+% Connection #10
+\draw (slipring.240) |- (adapter-3-rotor.east) node[near start,left]{\textcircled{\scriptsize 10}};
+
+% Microphone Sensor
+\node[draw, minimum width=4cm, minimum height=2cm, below=1cm of adapter-3-rotor](microphone){B\&K Microphone};
+
+% Connection #11
+\draw (adapter-3-rotor.south) -- (microphone.north) node[midway,right]{\textcircled{\scriptsize 11}};
+
+% Arduino Uno
+\node[draw, minimum width=4cm, minimum height=2cm, below=1cm of ros-rpi](arduino){Ardunio Uno};
+
+% Connection #12
+\draw (ros-rpi.south) -- (arduino.north) node[midway,right]{\textcircled{\scriptsize 12}};
+
+% Wire Bridge Board Stator Side
+\node[draw, minimum width=2cm, minimum height=1.2cm, below=0.65cm of arduino](wire-bridge-stator){Wire Bridge Board};
+
+% Connection #13
+\draw (arduino.south) -- (wire-bridge-stator.north) node[midway,right]{\textcircled{\scriptsize 13}};
+
+% Connection #14
+\draw (wire-bridge-stator.west) -- (slipring.east) node[midway,above]{\textcircled{\scriptsize 14}};
+
+% Wire Bridge Board Rotor Side
+\node[draw, minimum width=2cm, minimum height=1.2cm, below right=1cm and 0cm of slipring](wire-bridge-rotor){Wire Bridge Board};
+
+% Connection #15
+\draw (slipring.300) |- (wire-bridge-rotor.west) node[near start,right]{\textcircled{\scriptsize 15}};
+
+% Photoresistor Circuit
+\node[draw, minimum width=4cm, minimum height=2cm, below=1cm of wire-bridge-rotor](photoresistor){Photoresistor Circuit};
+
+% Connection #16
+\draw (wire-bridge-rotor.south) -- (photoresistor.north) node[midway,right]{\textcircled{\scriptsize 16}};
+
+\end{tikzpicture}

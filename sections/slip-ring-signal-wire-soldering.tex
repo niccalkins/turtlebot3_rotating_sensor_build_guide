@@ -1,0 +1,90 @@
+%% Slip Ring Signal Wire Soldering
+
+This section describes soldering work done with the signal wires from the ATO slip ring. The signal wires are of a smaller gauge than regular jumper wires, and they do not come with any kind of wire connectors whatsoever. To enable their use, we will utilize blank PCB boards to create "wire bridges" between the slip ring signal wires, and some header pins on the board. That way, one can easily plug or unplug jumper wires to this wire bridge, to create circuits that travel through the slip ring.
+
+\begin{steps}
+    
+    \item Organize the signal wires on the rotor end (top side of the slip ring waffle plate) into two groups of six based on color. Group one includes: pink, gray, dark blue, yellow, red, and black. Group two includes: light blue, brown, white, purple, orange, and green. Use zip ties or tape to keep these wires together. Do the same organization on the wires on the stator end.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/zip_tie_signal_wires_1.jpg}
+        \caption{Organize the wires into groups and use tape or zip ties to keep things separate.}
+        \label{fig:organize-signal-wires-into-groups}
+    \end{figure}
+
+    \item Use a soldering iron to make four wire bridge components. Two bridges are for the two groups of wires on the rotor side, two bridges are for the two groups of wires on the stator side, twenty four connections total. Cut out four pieces of 6 header pins from components in the PCB board kit. Push all 6 signal wires from a group through the holes of a blank PCB board. Then create a trail of solder from the signal wire to the small end of the header pin pushed through the PCB board. Be careful with excess solder, these need to be 6 completely separate electrical connections.
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/slip_ring_signal_wire_bridge_board_top_side.jpg}
+        \caption{The 6 signal wires from a group are pushed through the holes of a PCB board, closeby are 6 header pins with the short end pushed through to the bottom of the board}
+        \label{fig:wire-bridge-board-top-view}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/slip_ring_signal_wire_bridge_board_side_view.jpg}
+        \caption{The 6 signal wires from a group are connected via a trail of solder to the header pins on the underside of the PCB board.}
+        \label{fig:wire-bridge-board-side-view}
+    \end{figure}
+
+    \newpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/slip_ring_signal_wire_bridge_board_solder_connections.jpg}
+        \caption{A trail of solder connects the signal wire to the header pin, note the space between trails which keeps the electrical connections separate.}
+        \label{fig:wire-bridge-board-solder-connections}
+    \end{figure}
+
+    \item After soldering, there should be four completed wire bridge components, two on the stator end, two on the rotor end. Cut the PCB boards into small pieces, and attach velcro on the bottom of all the wire bridge boards. Attach velcro on the two tabs on the outer shaft and mount the rotor wire bridges in place.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/completed_stator_side_bridge_boards.jpg}
+        \caption{The two completed stator side wire bridge boards can hang loosely for now.}
+        \label{fig:completed-stator-side-wire-bridge-boards}
+    \end{figure}
+
+    \newpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/mounted_rotor_side_bridge_boards.jpg}
+        \caption{The two completed rotor side wire bridge boards can be mounted via velcro to the two tabs on the outer shaft.}
+        \label{fig:completed-rotor-side-wire-bridge-boards}
+    \end{figure}
+
+    \item Use zip ties to help with cable management on both the rotor and stator ends of the slip ring. Note that when one creates a circuit using the slip ring, signals passed by one color wire on the rotor end go to the same color wire on the stator end.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/zip_tie_signal_wires_2.jpg}
+        \caption{Use zip ties for cable management on the stator end.}
+        \label{fig:stator-end-cable-management}
+    \end{figure}
+
+    \newpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/zip_tie_signal_wires_3.jpg}
+        \caption{Use zip ties for cable management on the rotor end.}
+        \label{fig:rotor-end-cable-management}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/side_view_of_slip_ring_plate_assembly.jpg}
+        \caption{A side view of the slip ring plate assembly with wire bridge boards.}
+        \label{fig:side-view-of-slip-ring-plate-assembly-with-wire-bridge-boards}
+    \end{figure}
+
+    \newpage
+
+    \item Any small circuits for different sensors may be constructed with the header pins and PCB boards from the PCB kit. In this example, a photoresistor circuit (shown in the wiring diagram section) has been constructed on a PCB board with components from an Arduino kit. The same trail of solder technique was used here to make the necessary connections on the PCB board.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth,angle=-90]{figures/slip-ring-signal-wire-soldering/photoresistor_circuit_board.jpg}
+        \caption{A photoresistor circuit made from a PCB board. A velcro strip is attached underneath this board to easily mount to the rotating sensor frame. The "P G S" denotes the header pins used for +5V power, ground, and the voltage signal.}
+        \label{fig:photoresistor-circuit-board}
+    \end{figure}
+\end{steps}

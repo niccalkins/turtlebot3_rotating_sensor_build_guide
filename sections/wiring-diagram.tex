@@ -1,0 +1,325 @@
+%% Wiring Diagram
+
+% Tutorial for drawing block diagrams
+% https://latexdraw.com/block-diagram-in-latex-step-by-step-tikz-tutorial/
+
+This section details the wiring and cable connections for the first iteration of the Turtlebot rotating sensor vehicle. All cable adapters are listed in table \ref{tab:adapters-table}, while all cable connections are described in tables \ref{tab:cable-connections-table-a}, \ref{tab:cable-connections-table-b}, and \ref{tab:cable-connections-table-c}. Figures \ref{fig:rotating-sensor-wiring-diagram} and \ref{fig:ros-rpi-additional-connections-wiring-diagram} show the connections between the different components on the vehicle. Finally, the pinouts for important boards are documented for reference.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c}
+        \hline
+        Adapter Number & Adapter Connection & Purchase Link
+        \\
+        \hline
+        Adapter \#1 & BNC Female to 10-32 Male Plug & \href{https://www.fairviewmicrowave.com/product/rf-adapters/bnc-adapters/bnc-to-10-32-adapters/10-32-male-bnc-female-adapter-sm2407.html?utm_medium=cpc&utm_source=google&utm_campaign=Shopping%20-%20Catch%20All&keyword=&gad_source=1&gad_campaignid=20838074301&gclid=Cj0KCQjw1JjDBhDjARIsABlM2SsISvV1RewZ_oTST90PbYUjjCm_FaA0C0b_V89CQPY4nziEaP6iIPUaAikfEALw_wcB}{part link} 
+        \\
+        Adapter \#2 & 90 Degree RPSMA Female to SMA Female & \href{https://www.amazon.com/Connector-TUOLNK-Coaxial-Extension-Converter/dp/B091BT2BBZ/ref=sr_1_1_sspa?crid=3CC6MHLJP0XZ1&dib=eyJ2IjoiMSJ9.L7XfoKk0wr35TYzLMoS7yKXsdYt8UucPetedNXtAxvWIpfKEf4Djlk8Kikl1XFESAP9DiZ4P1QJ_ZlwD5TdNCThrg27ELa4rHk7rI30sTGXshHSccNZBNRTCIwPIOj6u7EQyxULqWMAYEw1XjTElPSZhMd48KYwll82794eFNsvjHtSMXzS2l9CXbd-bdtVszVOjZEaScGGoLjIpVGIyP35xNz0pf2IFIqOAjV2khMY.rB32xguJzk8OVR-q-ff0wCjXHrGEOsxkpWadlvatNzQ&dib_tag=se&keywords=RF%2BRP-SMA%2BMale%2Bto%2BSMA%2BFemale%2BAdapter&qid=1744668560&sprefix=rf%2Brp-sma%2Bmale%2Bto%2Bsma%2Bfemale%2Badapter%2Caps%2C208&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1}{part link} 
+        \\
+        Adapter \#3 & SMB Female to SMA Male & \href{https://www.amazon.com/Connector-Antenna-Adapter-Coaxial-Extension/dp/B0BDKVP65N?th=1}{part link}
+    \end{tabular}
+    \caption{Table of all adapters used in the first Turtlebot rotating sensor vehicle.}
+    \label{tab:adapters-table}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{m{2cm}|m{7cm}|m{7cm}}
+        \hline
+        Connection Number & Connection Types & Description \\
+        \hline
+        1 &
+        \begin{itemize}
+            \item USB C to USB C
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item ROS RPi powers Daqhat RPi
+        \end{itemize}
+        \\
+        \hline
+        2 &
+        \begin{itemize}
+            \item ROS RPi TX to Daqhat RPi RX
+            \item ROS RPi RX to Daqhat RPi TX
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Serial connection for microphone data using port: /dev/ttyS0
+        \end{itemize}
+        \\
+        \hline
+        3 &
+        \begin{itemize}
+            \item Daqhat RPi header extender
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item SPI GPIO pins used: 8, 9, 10, 11
+        \end{itemize}
+        \\
+        \hline
+        4 &
+        \begin{itemize}
+            \item Daqhat RPi header extender
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Board Address GPIO pins used: 12, 13, 26
+        \end{itemize}
+        \\
+        \hline
+        5 &
+        \begin{itemize}
+            \item Daqhat RPi header extender
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Clock/Reset GPIO pins used: 5, 6, 16, 19, 20
+        \end{itemize}
+        \\
+        \hline
+        6 &
+        \begin{itemize}
+            \item 10-32 Male end of adapter \#1 to Daqhat 10-32 Female connector
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Connects adapter \#1 to channel 1 on Daqhat
+        \end{itemize}
+        \\
+        \hline
+        7 &
+        \begin{itemize}
+            \item Female BNC end of adapter \#1 to Male BNC / RPSMA Female cable to RPSMA Male end of adapter \#2
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Cable connects adapter \#1 to adapter \#2
+        \end{itemize}
+        \\
+        \hline
+        8 &
+        \begin{itemize}
+            \item SMA Female end of adapter \#2 to SMA Male end of adapter \#3 direct adapter connection
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Connects adapter \#2 to adapter \#3
+        \end{itemize}
+    \end{tabular}
+    \caption{Table of all cable connections between various components used in the first Turtlebot rotating sensor vehicle.}
+    \label{tab:cable-connections-table-a}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{m{2cm}|m{7cm}|m{7cm}}
+        \hline
+        Connection Number & Connection Types & Description \\
+        \hline
+        9 &
+        \begin{itemize}
+            \item SMB Female end of adapter \#3 to SMB Male slip ring stator coax cable
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Connects adapter \#3 to slip ring stator side
+        \end{itemize}
+        \\
+        \hline
+        10 &
+        \begin{itemize}
+            \item SMB Male slip ring rotor coax cable to SMB Female end of adapter \#3
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Connects slip ring rotor side to adapter \#3
+        \end{itemize}
+        \\
+        \hline
+        11 &
+        \begin{itemize}
+            \item SMA Male end of adapter \#3 to SMA Female / SMB Female cable to SMB Male connector of B\&K Microphone
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Cable connects adapter \#3 to B\&K Microphone
+        \end{itemize}
+        \\
+        \hline
+        12 &
+        \begin{itemize}
+            \item USB A to USB B
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Serial connection for photoresistor data using port: /dev/ttyUSB0
+        \end{itemize}
+        \\
+        \hline
+        13, 14 &
+        \begin{itemize}
+            \item 5V to red signal wire via jumper cable
+            \item GND to black signal wire via jumper cable
+            \item A0 to yellow signal wire via jumper cable
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Connects Arduino to slip ring signal wires via wire bridge board
+        \end{itemize}
+        \\
+        \hline
+        15, 16 &
+        \begin{itemize}
+            \item Red signal wire to P power pin via jumper cable
+            \item Black signal wire to G ground pin via jumper cable
+            \item Yellow signal wire to S signal pin via jumper cable
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Connects slip ring signal wires to photoresistor circuit via wire bridge board
+        \end{itemize}
+        \\
+        \hline
+        17 &
+        \begin{itemize}
+            \item 5V from ROS RPi to 5V red servo wire via jumper cable
+            \item GND from ROS RPi to GND black servo wire via jumper cable
+            \item GPIO 18 from ROS RPi to Command white servo wire via jumper cable
+            \item GPIO 23 from ROS RPi to Signal yellow servo wire via jumper cable
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item ROS RPi powers, drives, and receives feedback from Parallax servo motor
+        \end{itemize}
+    \end{tabular}
+    \caption{Table of all cable connections between various components used in the first Turtlebot rotating sensor vehicle.}
+    \label{tab:cable-connections-table-b}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{m{2cm}|m{7cm}|m{7cm}}
+        \hline
+        Connection Number & Connection Types & Description \\
+        \hline
+        18 &
+        \begin{itemize}
+            \item USB A to USB B (often left unplugged for ESC testing)
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Serial connection for photoresistor data using port: /dev/ttyUSB0
+        \end{itemize}
+        \\
+        \hline
+        19 &
+        \begin{itemize}
+            \item Lidar driver 5V to lidar sensor 5V
+            \item Lidar driver GND to lidar sensor GND
+            \item Lidar driver TX to lidar sensor RX
+            \item Lidar driver RX to lidar sensor TX
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Connects lidar sensor to lidar driver
+        \end{itemize}
+        \\
+        \hline
+        20 &
+        \begin{itemize}
+            \item 5V from OpenCV to 5V on ROS RPi
+            \item GND from OpenCV to GNC on ROS RPi
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item OpenCV board powers ROS RPi
+        \end{itemize}
+        \\
+        \hline
+        21 &
+        \begin{itemize}
+            \item OpenCV USB Micro B to ROS RPi USB A
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item OpenCV board transmits driving servo encoder data to ROS RPi
+        \end{itemize}
+        \\
+        \hline
+        22 &
+        \begin{itemize}
+            \item Lipo battery to OpenCV
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Connects power to OpenCV board doing power distribution
+        \end{itemize}
+        \\
+        \hline
+        23, 24 &
+        \begin{itemize}
+            \item OpenCV VCC to Dynamixel VCC
+            \item OpenCV GND to Dynamixel GND
+            \item OpenCV Data to Dynamixel Data
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item OpenCV powers, drives, and receives feedback from left and right Dynamixel driving servo motors
+        \end{itemize}
+    \end{tabular}
+    \caption{Table of all cable connections between various components used in the first Turtlebot rotating sensor vehicle.}
+    \label{tab:cable-connections-table-c}
+\end{table}
+
+\newpage
+
+\begin{figure}[H]
+    \centering
+    \input{figures/wiring-diagram/rotating_sensor_wiring_diagram}
+    \caption{Wiring diagram for sensors attached to the rotating sensor frame.}
+    \label{fig:rotating-sensor-wiring-diagram}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \input{figures/wiring-diagram/ros_rpi_additional_connections}
+    \caption{Additional connections to the ROS RPi board on the Turtlebot vehicle.}
+    \label{fig:ros-rpi-additional-connections-wiring-diagram}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \input{figures/wiring-diagram/photoresistor_circuit_diagram}
+    \caption{Photoresistor circuit diagram where $R_p$ denotes the \\ photoresistor resistance, and $V_s$ denotes the voltage signal.}
+    \label{fig:photoresistor-circuit-diagram}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/wiring-diagram/raspberry_pi_4_pinout.png}
+    \caption{Raspberry Pi 4 Board Pinout.}
+    \label{fig:rpi4-board-pinout}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/wiring-diagram/arduino-uno-pinout.jpg}
+    \caption{Arduino Uno Pinout.}
+    \label{fig:arduino-uno-pinout}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/wiring-diagram/open_cr_board_pinout.png}
+    \caption{OpenCR Board Pinout.}
+    \label{fig:opencr-board-pinout}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/wiring-diagram/usb2lds_lidar_driver-pinout.png}
+    \caption{Lidar Driver Board Pinout.}
+    \label{fig:lidar-driver-board-pinout}
+\end{figure}
